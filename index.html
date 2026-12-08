@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subac – Ka soo dejiso app-ka</title>
+<meta name="description" content="Subac: app loogu talagalay macallimiinta iyo kooxaha Quraanka. Samee qolal, maamul xubnaha, la soco session-yada iyo natiijooyinka.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f6b1e">
+<link rel="icon" href="assets/icon.png">
+<style>
+/* ===== Wax laga beddeli karo (APK-ga) =====
+   Faylka APK-ga ku rid isla folder-ka index.html, magaciisuna ha ahaado subac.apk */
+:root{
+  --green-d:#0b5a18; --green:#17801f; --green-l:#3fb23a; --mint:#e4f5de; --mint-2:#f2fbee;
+  --gold:#d9a238; --ink:#15301a; --muted:#4d6a52; --line:#d6ead0;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#dff0d8;color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;
+}
+.page{
+  position:relative;max-width:560px;margin:0 auto;min-height:100vh;overflow:hidden;
+  background:linear-gradient(#fff 0,#fff 55%,var(--mint-2) 100%);
+  padding:0 18px 70px;
+}
+@media (min-width:600px){.page{box-shadow:0 0 40px rgba(11,90,24,.18)}}
+
+/* ----- ornaments ----- */
+.corner{position:absolute;width:44%;max-width:240px;pointer-events:none;z-index:0}
+.corner.tl{top:0;left:0}
+.corner.tr{top:0;right:0;transform:scaleX(-1)}
+.corner.bl{bottom:0;left:0;transform:scaleY(-1)}
+.corner.br{bottom:0;right:0;transform:scale(-1,-1)}
+.lantern{position:absolute;top:0;width:15%;max-width:84px;z-index:2;pointer-events:none}
+.lantern.l{left:6%}.lantern.r{right:6%}
+.mosque{position:absolute;left:0;right:0;top:150px;width:100%;opacity:.55;pointer-events:none;z-index:0}
+
+/* ----- hero ----- */
+.hero{position:relative;z-index:1;text-align:center;padding-top:34px}
+.logo{
+  width:min(44vw,220px);aspect-ratio:1;margin:0 auto;border-radius:50%;
+  box-shadow:0 10px 30px rgba(23,128,31,.28);background:#fff;
+}
+.logo img{display:block;width:100%;height:100%;border-radius:50%}
+h1{
+  margin-top:10px;font-size:clamp(46px,14vw,70px);line-height:1;font-weight:800;letter-spacing:-.02em;
+  color:var(--green);
+}
+.welcome{margin-top:6px;font-size:clamp(19px,5.4vw,26px);font-weight:700;color:var(--green-d)}
+.tag{margin-top:6px;font-size:clamp(17px,5vw,23px);font-weight:700;color:#233;}
+
+/* ----- stats ----- */
+.stats{
+  position:relative;z-index:1;margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 4px;
+  box-shadow:0 6px 18px rgba(23,128,31,.10);
+}
+.stats div{text-align:center;padding:2px 6px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats svg{width:30px;height:30px;color:var(--green)}
+.stats span{display:block;font-size:14px;color:var(--muted)}
+.stats b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+
+/* ----- download ----- */
+.dl-wrap{position:relative;z-index:1;margin-top:22px;text-align:center}
+.dl{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  width:100%;padding:17px 20px;border-radius:999px;text-decoration:none;
+  font-size:clamp(26px,8vw,36px);font-weight:800;color:#fff;
+  background:linear-gradient(#2fa22c,#0f6b1e);
+  box-shadow:0 8px 0 #0a4a14,0 14px 26px rgba(15,107,30,.35);
+  transition:transform .12s,box-shadow .12s;
+}
+.dl svg{width:1.15em;height:1.15em}
+.dl:active{transform:translateY(6px);box-shadow:0 2px 0 #0a4a14,0 6px 12px rgba(15,107,30,.3)}
+.dl:focus-visible,.foot a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.how{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* ----- phones (everything in em; scales with page width) ----- */
+.phones{
+  position:relative;z-index:1;margin:26px auto 0;height:36em;font-size:calc(min(100vw,560px)/50);
+}
+.phone{
+  position:absolute;bottom:0;width:15.5em;height:31em;border-radius:2.2em;background:#16181d;padding:.55em;
+  box-shadow:0 1.2em 2.2em rgba(0,0,0,.28);
+}
+.scr{width:100%;height:100%;border-radius:1.7em;overflow:hidden;position:relative;font-size:1em}
+.p1{left:0;transform:rotate(-7deg);transform-origin:bottom left}
+.p2{left:50%;margin-left:-9em;width:18em;height:35em;z-index:2;bottom:.4em}
+.p3{right:0;transform:rotate(7deg);transform-origin:bottom right}
+.scr.light{background:#fdf0f3;padding:1.6em 1em 0}
+.scr h4{font-size:1.5em;line-height:1.1;color:#1a1a1a}
+.scr small{display:block;font-size:.8em;color:#5a5a5a}
+.scr .photo{margin-top:.7em;height:7.8em;border-radius:.8em;background:#ddd url(assets/hero.jpg) center/cover}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;margin-top:.6em}
+.tiles div{background:#fff;border-radius:.6em;padding:.5em .3em;text-align:center;font-size:.62em;line-height:1.2;color:#555;box-shadow:0 .1em .4em rgba(0,0,0,.08)}
+.tiles b{display:block;font-size:1.8em;color:var(--green)}
+.scr h5{margin-top:.8em;font-size:.95em;color:#1a1a1a}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.4em}
+.acts div{background:#fff;border-radius:.6em;padding:.7em .3em;text-align:center;font-size:.68em;font-weight:600;color:#333;box-shadow:0 .1em .4em rgba(0,0,0,.08)}
+.acts i{display:block;margin:0 auto .25em;width:1.1em;height:1.1em;border-radius:50%;background:var(--green-l)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:3.2em;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:.6em;color:#666}
+.nav b{color:var(--green)}
+.scr.dark{background:linear-gradient(#1f1d4a,#4a1f66 70%,#3a1553);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.scr.dark img{width:8em;border-radius:50%}
+.scr.dark b{font-size:1.9em;margin-top:.4em}
+.scr.dark span{font-size:.8em;opacity:.85}
+.scr.dark::after{content:"";position:absolute;bottom:.7em;left:50%;margin-left:-3em;width:6em;height:.25em;border-radius:1em;background:#ffffffaa}
+.scr.quran{background:#f6f9f1;padding:1.6em 1em 0}
+.scr.quran img{display:block;margin:.5em auto 0;width:8.5em}
+.menu{margin-top:.7em;display:grid;gap:.45em}
+.menu div{background:#fff;border:1px solid #cfe5c8;border-radius:.9em;padding:.65em .8em;font-size:.78em;font-weight:700;color:#234}
+
+/* ----- features ----- */
+.feat{position:relative;z-index:1;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 6px 16px}
+.feat h2{
+  position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:var(--green-d);color:#fff;font-size:clamp(17px,5vw,22px);font-weight:800;padding:7px 22px;border-radius:12px;
+}
+.feat ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.feat li{text-align:center;padding:2px 4px;border-left:1px solid var(--line);font-size:clamp(13px,3.7vw,17px);font-weight:700;line-height:1.25}
+.feat li:first-child{border-left:0}
+.ic{width:clamp(44px,13vw,64px);aspect-ratio:1;border-radius:50%;background:#d8f2cf;margin:0 auto 8px;display:grid;place-items:center;color:var(--green-d)}
+.ic svg{width:56%;height:56%}
+
+/* ----- footer ----- */
+.foot{position:relative;z-index:1;margin-top:26px;text-align:center}
+.foot .motto{font-size:clamp(18px,5.2vw,24px);font-weight:800;font-style:italic;color:var(--green-d)}
+.foot .small{margin-top:14px;font-size:14px;color:var(--muted)}
+.foot a{color:var(--green-d);font-weight:700}
+.rule{display:flex;align-items:center;gap:10px;margin:0 auto 12px;color:var(--gold)}
+.rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule:after{transform:scaleX(-1)}
+.rule svg{width:56px}
+@media (prefers-reduced-motion:reduce){.dl{transition:none}}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- corner ornaments (green swirl) -->
+  <svg class="corner tl" viewBox="0 0 240 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5a18"/><stop offset="1" stop-color="#3fb23a"/></linearGradient>
+    </defs>
+    <path d="M0 0H240C200 18 170 22 140 50C112 76 92 120 40 140C22 147 8 170 0 200Z" fill="url(#g)"/>
+    <path d="M0 40C60 36 110 20 150 0M0 80C70 70 120 50 170 8M0 120C60 110 100 90 130 62" fill="none" stroke="#ffffff55" stroke-width="2"/>
+    <g fill="none" stroke="#e8c874" stroke-width="1.6" opacity=".8"><circle cx="46" cy="46" r="26"/><circle cx="46" cy="46" r="14"/><circle cx="110" cy="22" r="14"/><circle cx="22" cy="110" r="14"/></g>
+  </svg>
+  <svg class="corner tr" viewBox="0 0 240 200" aria-hidden="true"><use href="#" /></svg>
+  <svg class="corner bl" viewBox="0 0 240 200" aria-hidden="true"><use href="#" /></svg>
+  <svg class="corner br" viewBox="0 0 240 200" aria-hidden="true"><use href="#" /></svg>
+
+  <!-- lanterns -->
+  <svg class="lantern l" viewBox="0 0 80 200" aria-hidden="true">
+    <line x1="40" y1="0" x2="40" y2="44" stroke="#b98a28" stroke-width="2"/>
+    <path d="M28 44h24l-4 10H32z" fill="#c8932c"/>
+    <path d="M30 54h20c10 12 14 26 12 44-2 14-8 26-22 34-14-8-20-20-22-34-2-18 2-32 12-44z" fill="#e9bd4f" stroke="#a87a1f" stroke-width="2"/>
+    <path d="M40 54v78M30 70c-6 14-6 38 0 52M50 70c6 14 6 38 0 52" fill="none" stroke="#a87a1f" stroke-width="1.6"/>
+    <rect x="30" y="132" width="20" height="8" rx="2" fill="#c8932c"/><path d="M40 140v18" stroke="#a87a1f" stroke-width="2"/><circle cx="40" cy="162" r="5" fill="#e9bd4f" stroke="#a87a1f" stroke-width="1.5"/>
+  </svg>
+  <svg class="lantern r" viewBox="0 0 80 200" aria-hidden="true"><use href="#" /></svg>
+
+  <!-- mosque silhouette -->
+  <svg class="mosque" viewBox="0 0 560 220" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+    <g fill="#cfe9c8">
+      <path d="M20 220V120h14V80l7-14 7 14v40h14v100zM510 220V120h14V80l7-14 7 14v40h14v100z"/>
+      <path d="M90 220v-60c0-30 24-52 40-52s40 22 40 52v60zM390 220v-60c0-30 24-52 40-52s40 22 40 52v60z"/>
+      <path d="M190 220v-80c0-50 40-90 90-90s90 40 90 90v80z"/>
+      <rect x="276" y="14" width="8" height="40"/>
+    </g>
+  </svg>
+
+  <header class="hero">
+    <div class="logo"><img src="assets/logo.png" width="384" height="384" alt="Subac – logo-ga app-ka"></div>
+    <h1>Subac</h1>
+    <p class="welcome">Ku soo dhowow Subac</p>
+    <p class="tag">Quran, Salaan, iyo Fiqhi – Hal App</p>
+  </header>
+
+  <section class="stats" aria-label="Macluumaadka app-ka">
+    <div>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 10-.7-.4l-1.8 3.1a10.9 10.9 0 00-9.8 0L5.3 6a.4.4 0 10-.7.4l1.8 3.1A10 10 0 002 18h20a10 10 0 00-4.4-8.5zM8 15.5a1 1 0 110-2 1 1 0 010 2zm8 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      <span>Version</span><b>2.3.0</b>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 7v8m-4-3l4 4 4-4" stroke="#fff"/></svg>
+      <span>Downloaded</span><b>100</b>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 8.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12c0 1.7-3.6 3-8 3s-8-1.3-8-3zM4 15.5c0 1.7 3.6 3 8 3s8-1.3 8-3V18c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg>
+      <span>App Size</span><b>11MB</b>
+    </div>
+  </section>
+
+  <div class="dl-wrap">
+    <a class="dl" href="subac.apk" download="subac.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg>
+      Download
+    </a>
+    <p class="how">Android keliya. Marka la soo dejiyo, fur faylka oo oggolow “Install unknown apps”.</p>
+  </div>
+
+  <!-- app previews (built with CSS) -->
+  <div class="phones" role="img" aria-label="Sawirada shaashadaha app-ka: Hoyga, Splash iyo Qur'an">
+    <div class="phone p1"><div class="scr light">
+      <h4>Salaan</h4><small>Ku soo dhawow Subac</small>
+      <div class="photo"></div>
+      <div class="tiles"><div><b>4</b>Wadarta qolalka</div><div><b>0</b>Session socda</div><div><b>2</b>Session dhamaaday</div></div>
+      <h5>Ficillo degdeg ah</h5>
+      <div class="acts"><div><i></i>Samee qol</div><div><i></i>Samee session</div><div><i></i>Eeg tirinkooba</div><div><i></i>Maamul xubnaha</div></div>
+      <div class="nav"><b>Hoyga</b><span>Qolal</span><span>Quran</span></div>
+    </div></div>
+
+    <div class="phone p2"><div class="scr dark">
+      <img src="assets/logo.png" alt=""><b>Subac</b><span>Kooxaha Quraanka</span>
+    </div></div>
+
+    <div class="phone p3"><div class="scr quran">
+      <h4>Qur'an</h4><small>Akhriso Quraanka Kariimka</small>
+      <img src="assets/logo.png" alt="">
+      <div class="menu"><div>Suuradaha</div><div>Ayadeha</div><div>Tarjumada</div><div>Tafsiir</div></div>
+    </div></div>
+  </div>
+
+  <section class="feat" aria-labelledby="ft">
+    <h2 id="ft">Faa’iidooyinka Subac</h2>
+    <ul>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></div>Qur’aan Akhris</li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><circle cx="5" cy="9.5" r="2.4"/><circle cx="19" cy="9.5" r="2.4"/><path d="M12 12.5c-3.6 0-6 1.8-6 4.5V19h12v-2c0-2.700-2.400-4.500-6-4.500zM5 13c-2.200.2-4 1.500-4 3.600V18h3.600v-1c0-1.600.5-2.900 1.600-3.900-.4-.1-.8-.1-1.200-.1zM19 13c-.4 0-.8 0-1.200.1 1.100 1 1.600 2.300 1.600 3.900v1H23v-1.400c0-2.100-1.800-3.400-4-3.600z"/></svg></div>Qolal &amp; Session</li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v3h3v2c0 2.600-1.800 4.500-4.300 4.900A5 5 0 0113 16v2h3v3H8v-3h3v-2a5 5 0 01-2.700-3.100C5.800 12.500 4 10.600 4 8V6h3zM6 8c0 1.200.6 2.100 1.400 2.600A8 8 0 017 8V8zm12 0h-1c0 1 0 1.800-.4 2.600C17.400 10.100 18 9.200 18 8z"/></svg></div>Tartamo Quraan</li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M8.300 12l2.800 2.800 4.700-5.300" fill="none" stroke="#d8f2cf" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ammaan &amp; Badbaado</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <div class="rule" aria-hidden="true"><svg viewBox="0 0 56 30" fill="currentColor"><path d="M4 30V20h4v-6l2-3 2 3v6h4V30zM40 30V20h4v-6l2-3 2 3v6h4V30zM18 30v-9c0-6 4-10 10-10s10 4 10 10v9z"/></svg></div>
+    <p class="motto">Subac – Ku Baro, Ku Ciyaar, Ku Guulayso</p>
+    <p class="small"><a href="privacy.html">Siyaasadda Asturnaanta (Privacy Policy)</a></p>
+  </footer>
+</main>
+
+<script>
+/* Ornament-yada geesaha iyo laambadda midig: nuqul ka ah kuwa bidix (si fayl-ku u yaraado) */
+(function(){
+  var tl=document.querySelector('.corner.tl'), ln=document.querySelector('.lantern.l');
+  document.querySelectorAll('.corner:not(.tl)').forEach(function(s){s.innerHTML=tl.innerHTML});
+  document.querySelector('.lantern.r').innerHTML=ln.innerHTML;
+})();
+</script>
+</body>
+</html>

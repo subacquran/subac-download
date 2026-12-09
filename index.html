@@ -9,8 +9,7 @@
 <meta name="theme-color" content="#0f6b1e">
 <link rel="icon" href="assets/icon.png">
 <style>
-/* ===== Wax laga beddeli karo (APK-ga) =====
-   Faylka APK-ga ku rid isla folder-ka index.html, magaciisuna ha ahaado subac.apk */
+/* Version, tirada soo dejinta iyo cabbirka waxay ka imanayaan GitHub Releases si toos ah (ma jiraan lambar gacan lagu qoray). */
 :root{
   --green-d:#0b5a18; --green:#17801f; --green-l:#3fb23a; --mint:#e4f5de; --mint-2:#f2fbee;
   --gold:#d9a238; --ink:#15301a; --muted:#4d6a52; --line:#d6ead0;
@@ -184,20 +183,20 @@ h1{
   <section class="stats" aria-label="Macluumaadka app-ka">
     <div>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 10-.7-.4l-1.8 3.1a10.9 10.9 0 00-9.8 0L5.3 6a.4.4 0 10-.7.4l1.8 3.1A10 10 0 002 18h20a10 10 0 00-4.4-8.5zM8 15.5a1 1 0 110-2 1 1 0 010 2zm8 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
-      <span>Version</span><b>2.3.0</b>
+      <span>Version</span><b id="st-ver">…</b>
     </div>
     <div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 7v8m-4-3l4 4 4-4" stroke="#fff"/></svg>
-      <span>Downloaded</span><b>100</b>
+      <span>Downloaded</span><b id="st-dl">…</b>
     </div>
     <div>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 8.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12c0 1.7-3.6 3-8 3s-8-1.3-8-3zM4 15.5c0 1.7 3.6 3 8 3s8-1.3 8-3V18c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg>
-      <span>App Size</span><b>11MB</b>
+      <span>App Size</span><b id="st-size">…</b>
     </div>
   </section>
 
   <div class="dl-wrap">
-    <a class="dl" href="subac.apk" download="subac.apk">
+    <a class="dl" id="dl-btn" href="https://github.com/subacquran/subac-download/releases/latest/download/subac.apk" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg>
       Download
     </a>
@@ -243,6 +242,34 @@ h1{
   </footer>
 </main>
 
+
+<script>
+(function(){
+  var REPO='subacquran/subac-download';
+  var $=function(id){return document.getElementById(id)};
+  function fail(){['st-ver','st-dl','st-size'].forEach(function(i){if($(i).textContent==='…')$(i).textContent='—'})}
+  fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=100',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(rel){
+      rel=rel.filter(function(r){return !r.draft});
+      var total=0,latest=null,asset=null;
+      rel.forEach(function(r){
+        (r.assets||[]).forEach(function(a){
+          if(/\.apk$/i.test(a.name)){
+            total+=a.download_count;
+            if(!latest&&!r.prerelease){latest=r;asset=a}
+          }
+        });
+      });
+      if(!asset){fail();return}
+      $('st-ver').textContent=String(latest.tag_name).replace(/^v/i,'');
+      $('st-dl').textContent=total.toLocaleString('en');
+      $('st-size').textContent=(asset.size/1048576).toFixed(1)+'MB';
+      $('dl-btn').href=asset.browser_download_url;
+    })
+    .catch(fail);
+})();
+</script>
 <script>
 /* Ornament-yada geesaha iyo laambadda midig: nuqul ka ah kuwa bidix (si fayl-ku u yaraado) */
 (function(){
